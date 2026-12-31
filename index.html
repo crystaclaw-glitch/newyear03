@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shake Into 2027</title>
+<meta name="claude:search" content="An interactive New Year 2027 snow globe. Shake your phone to make it snow and tap the things inside to find seven surprises and a letter.">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Quicksand:wght@600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;min-height:100svh;background:linear-gradient(#4b6577 65%,#8fa9b8 65%,#dce6ea);color:#fff8ec;font:600 15px/1.5 Quicksand,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:12px;user-select:none;transition:background 1s}
+body.night{background:linear-gradient(#0f1c3f 65%,#3a5074 65%,#8fa3c4)}
+h1{font:700 34px/1.1 'Mountains of Christmas',serif;text-shadow:0 3px 0 #0004}
+#wrap{position:relative;width:min(94vw,44vh,400px);aspect-ratio:4/5}
+#wrap svg,#snow{position:absolute;inset:0;width:100%;height:100%}
+#snow{pointer-events:none}
+.t{cursor:pointer;transform-box:fill-box;transform-origin:50% 90%}
+.t:focus-visible{outline:3px dashed #ffe27a}
+.pop{animation:pop .7s}
+@keyframes pop{30%{transform:scale(1.18) rotate(-6deg)}60%{transform:scale(.94) rotate(5deg)}}
+.shake{animation:sh .5s 3}
+@keyframes sh{25%{transform:translateX(-14px) rotate(-4deg)}75%{transform:translateX(14px) rotate(4deg)}}
+.win{fill:#7a4b3a;transition:fill .4s}.lit .win{fill:#ffe27a}
+.orn{opacity:0;transition:.5s}.lit.orn,.orn.lit{opacity:1}
+#msg{min-height:46px;max-width:34ch;background:#fff8ec;color:#7a2e2e;border-radius:18px;padding:11px 18px}
+button{font:700 15px Quicksand,sans-serif;background:#c94a3f;color:#fff8ec;border:0;border-radius:30px;padding:11px 22px;box-shadow:0 4px 0 #8c2c25}
+p,#msg,button{text-wrap:balance}
+#letter{position:fixed;inset:0;background:#0b1530cc;display:none;align-items:center;justify-content:center;padding:20px;z-index:5}
+#paper{background:#fff8ec;color:#5b2a2a;border-radius:14px;border:6px double #c94a3f;padding:22px;max-width:420px;max-height:85vh;overflow:auto;font:600 23px/1.35 Caveat,cursive;text-align:left}
+.f{position:fixed;top:-30px;pointer-events:none;z-index:6;font-size:24px;animation:fall 3.5s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(400deg)}}
+
+body{padding:0;gap:0;background:#4f6b7c;min-height:100vh;min-height:100svh}
+body.night{background:#14244a}
+#wrap{width:min(100vw,56.13vh,520px);aspect-ratio:700/1247}
+#wrap img,#snow{position:absolute;inset:0;width:100%;height:100%}
+#wrap img{transition:filter 1s;-webkit-user-drag:none}
+.night img{filter:brightness(.6) saturate(1.3) hue-rotate(10deg)}
+.hot{position:absolute;translate:-50% -50%;aspect-ratio:1;border-radius:50%;background:none;box-shadow:none;border:2px solid #fff9;padding:0;animation:hint 1.6s infinite}
+.hot.on{border-color:#ffe27a;box-shadow:0 0 22px 8px #ffe27a99;animation:none}
+@keyframes hint{50%{transform:scale(1.12);opacity:.35}}
+#hud{position:fixed;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top));display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;font-size:13px;text-shadow:0 1px 4px #000}
+#msg{min-height:0;text-shadow:none;font-size:13px}
+#wrap{width:min(100vw,calc((100vh - 76px)*.5613),520px);width:min(100vw,calc((100svh - 76px)*.5613),520px);margin-bottom:76px}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:5px;padding:8px 4px calc(10px + env(safe-area-inset-bottom));background:#0b1530dd;z-index:4}
+#bar button{font-size:11px;padding:6px 0;width:min(60px,15.5vw);border-radius:14px}#bar b{display:block;font-size:20px}
+#big{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;font:700 min(34vw,170px) 'Mountains of Christmas',serif;text-shadow:0 0 30px #ffd34d,0 4px 8px #000;z-index:4}
+</style></head><body>
+<div id="wrap"><img src="globe.jpg" alt="Snow globe with a Christmas village"><canvas id="snow" width="700" height="1247"></canvas></div>
+<div id="hud"><div id="count">0 of 7 surprises found</div><div id="msg" aria-live="polite">Shake your phone or swipe, then tap the star, tree, houses, snowman, door and Santa.</div></div>
+<nav id="bar"><button id="btn"><b>❄️</b>Shake</button><button id="music"><b>🎵</b>Music</button><button id="fire"><b>🎆</b>Fireworks</button><button id="style"><b>✨</b>Snow</button><button id="wishb"><b>💌</b>Wish</button><button id="cd"><b>⏱️</b>Countdown</button></nav><div id="big"></div>
+<div id="letter"><div id="paper">Dear you,<br><br>If 2026 shook you around a little, look: the snow always settles, and everything you love is still standing.<br><br>I wish you a 2027 with warm windows, small surprises, and someone waiting with the lights on.<br><br>Happy New Year ✨<br><br><button id="close">Close the letter</button></div></div>
+<script>
+const $=s=>document.querySelector(s),x=$('#snow').getContext('2d');
+let ac,last=0;
+const CX=341,CY=480,RD=266,FL=705;
+const F=[...Array(260)].map(()=>({x:150+Math.random()*380,y:640+Math.random()*60,vx:0,vy:0,r:2+Math.random()*4}));
+function ding(f){try{ac=ac||new AudioContext();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.5);o.connect(g).connect(ac.destination);o.start();o.stop(t+.5)}catch(e){}}
+function shake(){if(Date.now()-last<600)return;last=Date.now();F.forEach(f=>{f.vx=(Math.random()-.5)*24;f.vy=-Math.random()*23});const w=$('#wrap');w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake');[900,1200,1500].forEach((n,i)=>setTimeout(()=>ding(n),i*90))}
+const G=['','⭐','💗','🍬','🌸'];let mode=0,P=[],wishes=[],tune,hold;
+(function loop(){x.clearRect(0,0,700,1247);x.fillStyle='#ffffffe6';x.font='22px serif';x.textAlign='center';F.forEach(f=>{f.vx=f.vx*.96+(Math.random()-.5)*.4;f.vy=Math.min(f.vy*.96+.2,2.2);f.x+=f.vx;f.y+=f.vy;const dx=f.x-CX,dy=f.y-CY,d=Math.hypot(dx,dy);if(d>RD){f.x=CX+dx/d*RD;f.y=CY+dy/d*RD;f.vx*=-.5;f.vy*=-.3}if(f.y>FL+f.r*5){f.y=FL+f.r*5;f.vx=0}if(G[mode])x.fillText(G[mode],f.x,f.y);else{x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill()}});extras();requestAnimationFrame(loop)})();
+let prev,motion=false;
+function onMotion(e){const a=e.accelerationIncludingGravity;if(!a||a.x==null)return;if(prev&&Math.abs(a.x-prev.x)+Math.abs(a.y-prev.y)+Math.abs(a.z-prev.z)>22)shake();prev={x:a.x,y:a.y,z:a.z}}
+function enable(){if(motion||!window.DeviceMotionEvent)return;const go=()=>{motion=true;addEventListener('devicemotion',onMotion)};if(DeviceMotionEvent.requestPermission)DeviceMotionEvent.requestPermission().then(r=>r==='granted'&&go()).catch(()=>{});else go()}
+addEventListener('click',enable);
+$('#btn').onclick=shake;
+let sx;$('#wrap').style.touchAction='none';$('#wrap').onpointerdown=e=>sx=e.clientX;$('#wrap').onpointerup=e=>{if(Math.abs(e.clientX-sx)>40)shake()};
+function rain(list){for(let i=0;i<45;i++){const d=document.createElement('div');d.className='f';d.textContent=list[i%list.length];d.style.cssText=`left:${Math.random()*100}%;animation-delay:${Math.random()*1.5}s`;document.body.append(d);setTimeout(()=>d.remove(),5500)}}
+const gifts=['a surprise trip ✈️','good news in your inbox 📬','a friend who stays 🤝','extra money 💰','a dream coming true 🌟','so much love 💗'];
+const jokes=['Snowman says: stay cool in 2027 ⛄','Snowman says: I melt when you smile.','Snowman says: no more overthinking. It gives me brain freeze.'];
+let j=0,found=new Set();
+const spots=[
+[340,447,60,'Star',()=>{rain(['⭐','✨']);return 'You touched the star. Shine all through 2027.'}],
+[340,590,120,'Tree',()=>{shake();return 'Make a wish under the tree: may 2027 be bright for you.'}],
+[232,668,90,'Red house',()=>{setTimeout(()=>$('#letter').style.display='flex',800);return 'Someone left you a letter here.'}],
+[468,660,100,'Big house',()=>{document.body.classList.toggle('night');return 'Lights out. Good night, 2026.'}],
+[424,715,60,'Snowman',()=>jokes[j++%3]],
+[343,885,120,'Little door',()=>'Your 2027 gift is '+gifts[Math.random()*gifts.length|0]],
+[297,1085,110,'Santa',()=>{rain(['🎁','🎆','🥂']);return 'Ho ho ho! Happy New Year 2027! 🎆'}]];
+spots.forEach(([px,py,w,name,fn],k)=>{const b=document.createElement('button');b.className='hot';b.setAttribute('aria-label',name);b.style.cssText=`left:${px/7}%;top:${py/12.47}%;width:${w/7}%`;b.onclick=()=>{b.classList.add('on');ding(500+found.size*110);$('#msg').textContent=fn();found.add(k);$('#count').textContent=found.size===7?'All 7 found. The whole year is yours! 👑':found.size+' of 7 surprises found'};$('#wrap').append(b)});
+function extras(){P=P.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.l-=.015;x.globalAlpha=Math.max(p.l,0);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,4,0,7);x.fill();return p.l>0});x.globalAlpha=1;
+wishes=wishes.filter(w=>{w.y-=.9;x.font='700 30px Quicksand';x.fillStyle='#ffe27a';x.strokeStyle='#5b2a2a';x.lineWidth=5;x.strokeText(w.t,CX,w.y,360);x.fillText(w.t,CX,w.y,360);return w.y>290})}
+$('#fire').onclick=()=>{for(let n=0;n<4;n++)setTimeout(()=>{const X=220+Math.random()*240,Y=330+Math.random()*180,c=['#ff6b5e','#ffd34d','#7fe7c4','#c9a2ff'][n];for(let k=0;k<50;k++){const a=k/50*6.283,v=2+Math.random()*3;P.push({x:X,y:Y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c})}ding(200+n*80)},n*300)};
+$('#style').onclick=()=>{mode=(mode+1)%G.length;shake();$('#msg').textContent=['Classic snow','Star snow','Love snow','Candy snow','Blossom snow'][mode]};
+$('#wishb').onclick=prompt2;
+function prompt2(){const m=$('#msg');m.innerHTML='<input id="wi" maxlength="22" placeholder="Type your wish" aria-label="Your wish"> <button id="send">Send</button>';m.style.pointerEvents='auto';m.style.userSelect='text';$('#wi').focus();$('#wi').onkeydown=e=>{if(e.key==='Enter')$('#send').click()};$('#send').onclick=()=>{wishes.push({t:$('#wi').value.trim()||'Happiness',y:660});m.textContent='Your wish is floating up inside the globe ✨';shake()}}
+function note(f,at,d){const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.14,at);g.gain.exponentialRampToValueAtTime(.001,at+d);o.connect(g).connect(ac.destination);o.start(at);o.stop(at+d)}
+function play(){let t=ac.currentTime+.1;[[262,1],[349,1.5],[330,.5],[349,1],[440,1],[392,1.5],[349,.5],[392,1],[440,1],[349,1.5],[349,.5],[440,1],[523,1],[587,3]].forEach(([f,d])=>{note(f,t,d*.5);t+=d*.45})}
+$('#music').onclick=()=>{ac=ac||new AudioContext();ac.resume();if(tune){clearInterval(tune);tune=null;ac.close();ac=null;$('#msg').textContent='Music off'}else{play();tune=setInterval(play,9000);$('#msg').textContent='Playing Auld Lang Syne 🎶'}};
+$('#cd').onclick=()=>{if($('#big').textContent)return;let k=10;const step=()=>{if(k){$('#big').textContent=k--;ding(600);setTimeout(step,800)}else{$('#big').textContent='2027';$('#fire').onclick();shake();rain(['🎉','🎆','🥂']);setTimeout(()=>$('#big').textContent='',3000)}};step()};
+$('#wrap').addEventListener('pointerdown',()=>{hold=setTimeout(()=>{hold=setInterval(()=>{last=0;shake()},500)},500)});
+['pointerup','pointercancel'].forEach(e=>addEventListener(e,()=>{clearTimeout(hold);clearInterval(hold)}));
+$('#wrap').oncontextmenu=e=>e.preventDefault();
+[[590,1170,'This house says: your home will be full of laughter 🏡'],[70,985,'Warm soup and good company are coming your way 🍲'],[625,1035,'A new opportunity is knocking on your door 🚪']].forEach(([px,py,t])=>{const b=document.createElement('button');b.className='hot';b.setAttribute('aria-label','Village house');b.style.cssText=`left:${px/7}%;top:${py/12.47}%;width:13%`;b.onclick=()=>{b.classList.add('on');ding(700);$('#msg').textContent=t};$('#wrap').append(b)});
+$('#close').onclick=()=>$('#letter').style.display='none';
+</script></body></html>
